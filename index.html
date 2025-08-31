@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0a0e17;
+            color: #fff;
+            padding: 20px;
+            max-width: 400px;
+            margin: 0 auto;
+            position: relative;
+            padding-bottom: 70px;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+        
+        .logo {
+            font-weight: bold;
+            font-size: 20px;
+            color: #00c3ff;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .icon-btn {
+            background: none;
+            border: none;
+            color: #7f8da9;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        .balance-card {
+            background: linear-gradient(135deg, #1e2b47, #131e32);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .label {
+            color: #7f8da9;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .total-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .today-pnl {
+            display: flex;
+            justify-content: space-between;
+            background-color: #16203b;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+        
+        .positive {
+            color: #00ff9d;
+        }
+        
+        .add-funds {
+            background: linear-gradient(90deg, #0077ff, #00c3ff);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-weight: bold;
+            margin-top: 15px;
+            width: 100%;
+            cursor: pointer;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            justify-content: space-between;
+            background-color: #131e32;
+            border-radius: 12px;
+            padding: 5px;
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .tab.active {
+            background-color: #00a3ff;
+            color: white;
+        }
+        
+        .promo-banner {
+            background: linear-gradient(90deg, #1c2e47, #223458);
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .promo-text {
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .promo-icon {
+            font-size: 24px;
+            color: #00c3ff;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        
+        .menu-item {
+            background-color: #131e32;
+            border-radius: 12px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .menu-icon {
+            font-size: 20px;
+            margin-bottom: 5px;
+            color: #00c3ff;
+        }
+        
+        .menu-text {
+            font-size: 12px;
+        }
+        
+        .filters {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .filters::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .filter-tab {
+            background-color: #131e32;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        
+        .filter-tab.active {
+            background-color: #00a3ff;
+        }
+        
+        .market-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .market-table th {
+            text-align: left;
+            padding: 12px 5px;
+            color: #7f8da9;
+            font-weight: normal;
+            font-size: 14px;
+            border-bottom: 1px solid #1e2b47;
+        }
+        
+        .market-table td {
+            padding: 15px 5px;
+            border-bottom: 1px solid #1e2b47;
+        }
+        
+        .crypto-name {
+            font-weight: 500;
+        }
+        
+        .crypto-symbol {
+            color: #7f8da9;
+            font-size: 14px;
+        }
+        
+        .price {
+            font-weight: 500;
+        }
+        
+        .change-positive {
+            color: #00ff9d;
+        }
+        
+        .change-negative {
+            color: #ff5c5c;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #0c111a;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            border-top: 1px solid #1e2b47;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .nav-item {
+            text-align: center;
+            color: #7f8da9;
+            font-size: 12px;
+        }
+        
+        .nav-item.active {
+            color: #00a3ff;
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        .discover-banner {
+            background: linear-gradient(90deg, #2a3b5a, #1c2b46);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+        
+        .discover-text {
+            font-size: 16px;
+            font-weight: 500;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">CryptoApp</div>
+            <div class="user-actions">
+                <button class="icon-btn"><i class="fas fa-bell"></i></button>
+                <button class="icon-btn"><i class="fas fa-user"></i></button>
+            </div>
+        </div>
+        
+        <div class="balance-card">
+            <div class="label">Est. Total Value(USD)</div>
+            <div class="total-value">$205.00</div>
+            
+            <div class="today-pnl">
+                <span>Today's PNL</span>
+                <span class="positive">+$0.00000007 (+0.00%)</span>
+            </div>
+            
+            <button class="add-funds">Add Funds</button>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="tab active">Rewards Hub</div>
+            <div class="tab">Sharia Earn</div>
+            <div class="tab">Referral</div>
+            <div class="tab">Earn</div>
+        </div>
+        
+        <div class="promo-banner">
+            <div class="promo-text">BNB CRYPTOBACK</div>
+            <div class="promo-icon"><i class="fas fa-chevron-right"></i></div>
+        </div>
+        
+        <div class="discover-banner">
+            <div class="discover-text">Discover personalized home experiences!</div>
+        </div>
+        
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="menu-icon"><i class="fas fa-star"></i></div>
+                <div class="menu-text">Favorites</div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon"><i class="fas fa-fire"></i></div>
+                <div class="menu-text">Hot</div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon"><i class="fas fa-bolt"></i></div>
+                <div class="menu-text">Alpha</div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon"><i class="fas fa-rocket"></i></div>
+                <div class="menu-text">Gaine</div>
+            </div>
+        </div>
+        
+        <div class="filters">
+            <div class="filter-tab active">All</div>
+            <div class="filter-tab">Spot</div>
+            <div class="filter-tab">Margin</div>
+            <div class="filter-tab">Futures</div>
+            <div class="filter-tab">ETF</div>
+        </div>
+        
+        <table class="market-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Last Price</th>
+                    <th>24h chg%</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="crypto-name">BNB /USDT</div>
+                        <div class="crypto-symbol">$860.91</div>
+                    </td>
+                    <td class="price">860.91</td>
+                    <td class="change-positive">+0.73%</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="crypto-name">BTC /USDT</div>
+                        <div class="crypto-symbol">$108,420.13</div>
+                    </td>
+                    <td class="price">108,420.13</td>
+                    <td class="change-negative">-0.14%</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="crypto-name">ETH /USDT</div>
+                        <div class="crypto-symbol">$6,420.13</div>
+                    </td>
+                    <td class="price">6,420.13</td>
+                    <td class="change-positive">+1.25%</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="crypto-name">SOL /USDT</div>
+                        <div class="crypto-symbol">$320.45</div>
+                    </td>
+                    <td class="price">320.45</td>
+                    <td class="change-positive">+2.36%</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="bottom-nav">
+        <div class="nav-item active">
+            <div class="nav-icon"><i class="fas fa-home"></i></div>
+            <div>Home</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon"><i class="fas fa-chart-line"></i></div>
+            <div>Markets</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon"><i class="fas fa-exchange-alt"></i></div>
+            <div>Trade</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon"><i class="fas fa-chart-bar"></i></div>
+            <div>Futures</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon"><i class="fas fa-wallet"></i></div>
+            <div>Assets</div>
+        </div>
+    </div>
+
+    <script>
+        // Simple interactivity for tabs and filters
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+        
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+        
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+        
+        // Add Funds button animation
+        document.querySelector('.add-funds').addEventListener('click', function() {
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+        });
+    </script>
+</body>
+</html>
